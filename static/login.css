@@ -1,0 +1,321 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #1a2332);
+    padding: 20px;
+}
+
+.login-container {
+    background: rgba(30, 41, 59, 0.95);
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+.login-header h1 {
+    color: #60a5fa;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.login-header h1 i {
+    font-size: 36px;
+}
+
+.access-options h2 {
+    color: #f1f5f9;
+    margin: 30px 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* Access Buttons - MAKE THEM SAME SIZE */
+.access-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 25px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+    text-align: left;
+    text-decoration: none;
+    min-height: 100px; /* Same height for both */
+}
+
+/* Make sure content area is same */
+.btn-content {
+    flex: 1;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.btn-content h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+    color: #f8fafc;
+}
+
+/* Guest Button */
+.guest-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 2px solid #475569;
+}
+
+.guest-btn:hover {
+    background: #2d3748;
+    border-color: #60a5fa;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(96, 165, 250, 0.2);
+}
+
+.guest-btn .btn-icon i {
+    color: #60a5fa;
+    font-size: 32px;
+}
+
+/* Admin Button */
+.admin-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+}
+
+.admin-btn:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+
+.admin-btn .btn-icon i {
+    color: white;
+    font-size: 32px;
+}
+
+/* Common icon styles */
+.btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+}
+
+.guest-btn .btn-icon {
+    background: rgba(96, 165, 250, 0.1);
+}
+
+.admin-btn .btn-icon {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-arrow {
+    font-size: 20px;
+    color: #94a3b8;
+    transition: all 0.3s ease;
+}
+
+.access-btn:hover .btn-arrow {
+    color: #60a5fa;
+    transform: translateX(5px);
+}
+
+/* Admin Login Form */
+.admin-login-form {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-header {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.form-header h2 {
+    color: #60a5fa;
+    font-size: 26px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.form-header p {
+    color: #94a3b8;
+    font-size: 16px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 2px solid #475569;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+}
+
+.form-group input::placeholder {
+    color: #64748b;
+}
+
+.error-message {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: fadeIn 0.3s ease;
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.primary-btn, .secondary-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+
+.primary-btn:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+}
+
+.secondary-btn {
+    background: #475569;
+    color: #e2e8f0;
+    border: 2px solid #475569;
+}
+
+.secondary-btn:hover {
+    background: #64748b;
+    border-color: #64748b;
+}
+
+.form-footer {
+    margin-top: 25px;
+    padding: 15px;
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.form-footer p {
+    color: #94a3b8;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 30px 20px;
+    }
+
+    .login-header h1 {
+        font-size: 26px;
+    }
+
+    .access-btn {
+        padding: 20px;
+        min-height: 90px;
+    }
+
+    .btn-content h3 {
+        font-size: 18px;
+    }
+
+    .btn-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+}

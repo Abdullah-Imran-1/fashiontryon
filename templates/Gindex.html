@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Try-On System</title>
+
+    <!-- FontAwesome with crossorigin for better loading -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='Gstyle.css') }}">
+
+    <!-- Add this fallback style -->
+    <style>
+        /* Ensure icons load even if FontAwesome fails temporarily */
+        .fa-user:before { content: "\f007"; }
+        .fa-tshirt:before { content: "\f553"; }
+        .fa-image:before { content: "\f03e"; }
+        .fa-video:before { content: "\f03d"; }
+        .fa-sparkles:before { content: "\f890"; }
+        .fa-wave-square:before { content: "\f83e"; }
+        .fa-play-circle:before { content: "\f144"; }
+        .fa-font:before { content: "\f031"; }
+        .fa-microphone:before { content: "\f130"; }
+        .fa-magic:before { content: "\f0d0"; }
+        .fa-user-circle:before { content: "\f2bd"; }
+        .fa-paper-plane:before { content: "\f1d8"; }
+        .fa-comment:before { content: "\f075"; }
+        .fa-download:before { content: "\f019"; }
+        .fa-spinner:before { content: "\f110"; }
+        .fa-check-circle:before { content: "\f058"; }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-magic"></i>
+            <h1>AI Fashion Studio</h1>
+        </div>
+
+        <ul class="nav-menu">
+            <li class="nav-item active" data-section="tryon">
+                <i class="fas fa-tshirt"></i>
+                <span>Try-On Image</span>
+            </li>
+            <li class="nav-item" data-section="image-to-video">
+                <i class="fas fa-play-circle"></i>
+                <span>Image to Video</span>
+            </li>
+            <li class="nav-item" data-section="text-to-image">
+                <i class="fas fa-font"></i>
+                <span>Text to Image/Video</span>
+            </li>
+            <li class="nav-item" data-section="voice-to-image">
+                <i class="fas fa-microphone"></i>
+                <span>Voice to Image/Video</span>
+            </li>
+        </ul>
+
+        <div class="user-info">
+            <div class="user-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="user-details">
+                <span class="user-name">Fashion AI User</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Try-On Section (Default Active) -->
+        <div class="content-section active" id="tryon-section">
+            <div class="section-header">
+                <h1>AI Fashion Try-On</h1>
+                <p>Upload model and garment images for virtual try-on</p>
+            </div>
+
+            <div class="upload-section">
+                <!-- MODEL IMAGE -->
+                <div class="preview-box" id="modelBox">
+                    <input type="file" id="modelInput" accept="image/*" hidden>
+                    <div class="preview-content">
+                        <i class="fas fa-user fa-3x"></i>
+                        <p class="preview-title">Model Image</p>
+                        <p class="preview-subtitle" id="modelFileName">Click to upload</p>
+                    </div>
+                </div>
+
+                <!-- PRODUCT IMAGE -->
+                <div class="preview-box" id="productBox">
+                    <input type="file" id="productInput" accept="image/*" hidden>
+                    <div class="preview-content">
+                        <i class="fas fa-tshirt fa-3x"></i>
+                        <p class="preview-title">Garment Image</p>
+                        <p class="preview-subtitle" id="productFileName">Click to upload</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TRY ON BUTTON -->
+            <button id="tryOnBtn">TRY ON</button>
+
+            <!-- RESULT -->
+            <div class="result-container" id="resultContainer">
+                <p>Try-On Result Appears Here</p>
+            </div>
+        </div>
+
+        <!-- Image to Video Section -->
+        <div class="content-section" id="image-to-video-section">
+            <div class="section-header">
+                <h1>Image to Video</h1>
+                <p>Upload an image and describe the video you want to generate</p>
+            </div>
+
+            <div class="io-section">
+                <div class="input-area">
+                    <div class="upload-box" id="imageVideoUpload">
+                        <input type="file" id="imageVideoInput" accept="image/*" hidden>
+                        <div class="upload-content">
+                            <i class="fas fa-image fa-3x"></i>
+                            <p class="upload-title">Upload Image</p>
+                            <p class="upload-subtitle" id="imageVideoFileName">Click to upload image</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="output-area">
+                    <div class="result-box" id="imageVideoResult">
+                        <i class="fas fa-video fa-3x"></i>
+                        <p>Generated video will appear here</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-section">
+                <div class="chat-box" id="imageVideoChat">
+                    <div class="chat-input">
+                        <textarea placeholder="Describe your video request..." id="imageVideoPrompt"></textarea>
+                        <button class="send-btn" id="sendImageVideo">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Text to Image/Video Section -->
+        <div class="content-section" id="text-to-image-section">
+            <div class="section-header">
+                <h1>Text to Image/Video</h1>
+                <p>Describe what you want to generate and AI will create it</p>
+            </div>
+
+            <div class="result-area">
+                <div class="result-box" id="textGenerationResult">
+                    <i class="fas fa-sparkles fa-3x"></i>
+                    <p>Generated content will appear here</p>
+                </div>
+            </div>
+
+            <div class="text-generation-section">
+                <div class="chat-section full-width">
+                    <div class="chat-box" id="textGenerationChat">
+                        <div class="chat-input">
+                            <textarea placeholder="Describe what you want to generate..." id="textGenerationPrompt"></textarea>
+                            <div class="generation-options">
+                                <button class="option-btn active" data-type="image">
+                                    <i class="fas fa-image"></i> Generate Image
+                                </button>
+                                <button class="option-btn" data-type="video">
+                                    <i class="fas fa-video"></i> Generate Video
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice to Image/Video Section -->
+        <div class="content-section" id="voice-to-image-section">
+            <div class="section-header">
+                <h1>Voice to Image/Video</h1>
+                <p>Use your voice to describe what you want to generate</p>
+            </div>
+
+            <div class="voice-section">
+                <div class="voice-controls">
+                    <div class="voice-btn" id="startRecording">
+                        <i class="fas fa-microphone"></i>
+                        <span>Start Recording</span>
+                    </div>
+                    <div class="voice-status">
+                        <p id="voiceStatus">Click microphone to start recording</p>
+                        <div class="voice-visualizer" id="voiceVisualizer"></div>
+                    </div>
+                </div>
+
+                <div class="transcription-box">
+                    <h3><i class="fas fa-comment"></i> Voice Transcription</h3>
+                    <div class="transcription-text" id="transcriptionText">
+                        Your voice commands will appear here...
+                    </div>
+                </div>
+
+                <div class="generation-controls">
+                    <div class="generation-type">
+                        <button class="type-btn active" data-type="image">
+                            <i class="fas fa-image"></i> Generate Image
+                        </button>
+                        <button class="type-btn" data-type="video">
+                            <i class="fas fa-video"></i> Generate Video
+                        </button>
+                    </div>
+                </div>
+
+                <div class="result-area">
+                    <div class="result-box" id="voiceGenerationResult">
+                        <i class="fas fa-wave-square fa-3x"></i>
+                        <p>Content generated from your voice will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="{{ url_for('static', filename='Gmain.js') }}"></script>
+</body>
+</html>
