@@ -4,25 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a388294c-6c24-4476-bbbd-60df976b9eeb" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/fashion_tryon_fyp.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/bot.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend/config.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/Amain.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/Astyle.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/Gmain.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/Gstyle.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/login.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static/login.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/Aindex.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/Gindex.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/templates/login.html" afterDir="false" />
+    <list default="true" id="a388294c-6c24-4476-bbbd-60df976b9eeb" name="Changes" comment="project front end">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/Aindex.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/Aindex.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -42,6 +26,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Abdullah-Imran-1"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Abdullah-Imran-1/fashiontryon.git",
+    "accountId": "0804caf3-bbf0-4e43-bca9-2d41a1c04990"
+  }
+}]]></component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5
 }</component>
@@ -94,11 +90,24 @@
       <workItem from="1766310316852" duration="190000" />
       <workItem from="1766311830842" duration="581000" />
       <workItem from="1766314099841" duration="9565000" />
-      <workItem from="1766325670559" duration="4065000" />
+      <workItem from="1766325670559" duration="4721000" />
     </task>
+    <task id="LOCAL-00001" summary="project front end">
+      <option name="closed" value="true" />
+      <created>1766385262657</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1766385262657</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="project front end" />
+    <option name="LAST_COMMIT_MESSAGE" value="project front end" />
   </component>
 </project>
