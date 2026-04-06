@@ -1,321 +1,360 @@
-/* Reset */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #0f172a, #1a2332);
-    padding: 20px;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-.login-container {
-    background: rgba(30, 41, 59, 0.95);
-    padding: 50px 40px;
-    border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    max-width: 500px;
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Light gray background to match the design exactly */
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+        }
+
+        /* Circular white card with neomorphism shadow effects */
+        .login-card {
+            position: relative;
+            width: 450px;
+            height: 550px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10%;
+            box-shadow: 
+                20px 20px 60px rgba(0, 0, 0, 0.15),
+                -20px -20px 60px rgba(255, 255, 255, 0.8),
+                inset 0px 0px 40px rgba(255, 255, 255, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 50px;
+            animation: cardFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* White highlight effect on top-left of circular card */
+        .highlight {
+            position: absolute;
+            top: 30px;
+            left: 50px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            filter: blur(10px);
+            animation: highlightPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes highlightPulse {
+            0%, 100% {
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        form {
+            width: 100%;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        /* Subtle input styling with light gray background */
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(240, 240, 240, 0.6);
+            font-size: 14px;
+            color: #333;
+            transition: all 0.3s ease;
+            box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.05),
+                        0 0 0 2px rgba(255, 20, 147, 0.1);
+        }
+
+        /* Pink/magenta LOGIN button with rounded corners */
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(255, 20, 147, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0px);
+        }
+
+        /* Google sign-in button */
+        .google-btn {
+            width: 100%;
+            padding: 5px;
+            background: lightgray;
+            color: #333;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .google-btn:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .google-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Floating buttons container on the right side */
+        .floating-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Circular floating buttons with 3D effects */
+        .floating-btn {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        /* Cyan/blue Sign up button */
+        .signup-btn {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+            box-shadow: 
+                0 15px 35px rgba(0, 212, 255, 0.4),
+                inset -5px -5px 15px rgba(0, 0, 0, 0.1),
+                inset 5px 5px 15px rgba(255, 255, 255, 0.4);
+            animation: floatBtn1 3s ease-in-out infinite;
+        }
+
+        /* Purple Forget Password button */
+        .forgot-btn {
+            background: linear-gradient(135deg, #b24aeb 0%, #8b1ec9 100%);
+            box-shadow: 
+                0 15px 35px rgba(178, 74, 235, 0.4),
+                inset -5px -5px 15px rgba(0, 0, 0, 0.1),
+                inset 5px 5px 15px rgba(255, 255, 255, 0.3);
+            animation: floatBtn2 3s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes floatBtn1 {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+            }
+            50% {
+                transform: translateY(-15px) translateX(5px);
+            }
+        }
+
+        @keyframes floatBtn2 {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+            }
+            50% {
+                transform: translateY(-12px) translateX(-5px);
+            }
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .floating-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .login-card {
+                width: 90vw;
+                height: 90vw;
+                max-width: 400px;
+                max-height: 400px;
+                padding: 40px 30px;
+            }
+
+            h1 {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .floating-buttons {
+                flex-direction: row;
+                gap: 20px;
+            }
+
+            .floating-btn {
+                width: 110px;
+                height: 110px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 30px 25px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .input-group input {
+                padding: 12px 15px;
+            }
+
+            .floating-btn {
+                width: 90px;
+                height: 90px;
+                font-size: 12px;
+            }
+        }
+/* ================= MODAL BASE ================= */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
-    text-align: center;
-}
-
-.login-header h1 {
-    color: #60a5fa;
-    font-size: 32px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    display: flex;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(6px);
+    display: none;
     align-items: center;
     justify-content: center;
-    gap: 15px;
+    z-index: 999;
+    animation: modalFadeIn 0.3s ease forwards;
 }
 
-.login-header h1 i {
-    font-size: 36px;
+/* ================= MODAL CARD ================= */
+.modal .login-card {
+    animation: modalScale 0.4s ease forwards;
+    transform: scale(0.85);
 }
 
-.access-options h2 {
-    color: #f1f5f9;
-    margin: 30px 0;
-    font-size: 24px;
-    font-weight: 600;
+/* ================= ERROR TEXT ================= */
+.error {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #ff3d7f;
+    font-weight: 500;
 }
 
-/* Access Buttons - MAKE THEM SAME SIZE */
-.access-btn {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    padding: 25px;
-    border: none;
-    border-radius: 15px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin-bottom: 20px;
-    text-align: left;
-    text-decoration: none;
-    min-height: 100px; /* Same height for both */
-}
-
-/* Make sure content area is same */
-.btn-content {
-    flex: 1;
-    margin-left: 20px;
-    margin-right: 20px;
-}
-
-.btn-content h3 {
-    font-size: 20px;
-    font-weight: 600;
-    margin: 0;
-    color: #f8fafc;
-}
-
-/* Guest Button */
-.guest-btn {
-    background: #1e293b;
-    color: #e2e8f0;
-    border: 2px solid #475569;
-}
-
-.guest-btn:hover {
-    background: #2d3748;
-    border-color: #60a5fa;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(96, 165, 250, 0.2);
-}
-
-.guest-btn .btn-icon i {
-    color: #60a5fa;
-    font-size: 32px;
-}
-
-/* Admin Button */
-.admin-btn {
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: white;
-    border: none;
-}
-
-.admin-btn:hover {
-    background: linear-gradient(135deg, #059669, #047857);
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
-}
-
-.admin-btn .btn-icon i {
-    color: white;
-    font-size: 32px;
-}
-
-/* Common icon styles */
-.btn-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 12px;
-}
-
-.guest-btn .btn-icon {
-    background: rgba(96, 165, 250, 0.1);
-}
-
-.admin-btn .btn-icon {
-    background: rgba(255, 255, 255, 0.2);
-}
-
-.btn-arrow {
-    font-size: 20px;
-    color: #94a3b8;
-    transition: all 0.3s ease;
-}
-
-.access-btn:hover .btn-arrow {
-    color: #60a5fa;
-    transform: translateX(5px);
-}
-
-/* Admin Login Form */
-.admin-login-form {
-    animation: fadeIn 0.5s ease;
-}
-
-@keyframes fadeIn {
+/* ================= ANIMATIONS ================= */
+@keyframes modalFadeIn {
     from {
         opacity: 0;
-        transform: translateY(-10px);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
     }
 }
 
-.form-header {
-    text-align: center;
-    margin: 30px 0;
+@keyframes modalScale {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
-.form-header h2 {
-    color: #60a5fa;
-    font-size: 26px;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-
-.form-header p {
-    color: #94a3b8;
-    font-size: 16px;
-}
-
-.form-group {
-    margin-bottom: 25px;
-    text-align: left;
-}
-
-.form-group label {
-    display: block;
-    color: #cbd5e1;
-    margin-bottom: 8px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 16px;
-}
-
-.form-group input {
-    width: 100%;
-    padding: 15px;
-    background: #0f172a;
-    color: #e2e8f0;
-    border: 2px solid #475569;
-    border-radius: 10px;
-    font-size: 16px;
-    transition: all 0.3s ease;
-}
-
-.form-group input:focus {
-    outline: none;
-    border-color: #60a5fa;
-    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
-}
-
-.form-group input::placeholder {
-    color: #64748b;
-}
-
-.error-message {
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    color: #ef4444;
-    padding: 15px;
-    border-radius: 10px;
-    margin: 20px 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    animation: fadeIn 0.3s ease;
-}
-
-.form-actions {
-    display: flex;
-    gap: 15px;
-    margin-top: 30px;
-}
-
-.primary-btn, .secondary-btn {
-    flex: 1;
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-
-.primary-btn {
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: white;
-}
-
-.primary-btn:hover {
-    background: linear-gradient(135deg, #059669, #047857);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
-}
-
-.secondary-btn {
-    background: #475569;
-    color: #e2e8f0;
-    border: 2px solid #475569;
-}
-
-.secondary-btn:hover {
-    background: #64748b;
-    border-color: #64748b;
-}
-
-.form-footer {
-    margin-top: 25px;
-    padding: 15px;
-    background: rgba(15, 23, 42, 0.5);
-    border-radius: 10px;
-    text-align: center;
-}
-
-.form-footer p {
-    color: #94a3b8;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-/* Responsive */
+/* ================= CLOSE ON MOBILE ================= */
 @media (max-width: 480px) {
-    .login-container {
-        padding: 30px 20px;
-    }
-
-    .login-header h1 {
-        font-size: 26px;
-    }
-
-    .access-btn {
-        padding: 20px;
-        min-height: 90px;
-    }
-
-    .btn-content h3 {
-        font-size: 18px;
-    }
-
-    .btn-icon {
-        width: 40px;
-        height: 40px;
-    }
-
-    .form-actions {
-        flex-direction: column;
+    .modal .login-card {
+        width: 90vw;
+        height: 90vw;
+        max-width: 380px;
+        max-height: 380px;
+        padding: 35px 30px;
     }
 }

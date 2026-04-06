@@ -1,82 +1,96 @@
-// DOM Elements
-const adminBtn = document.getElementById('adminBtn');
-const accessOptions = document.getElementById('accessOptions');
-const adminLoginForm = document.getElementById('adminLoginForm');
-const backBtn = document.getElementById('backBtn');
-const loginBtn = document.getElementById('loginBtn');
-const adminUsername = document.getElementById('adminUsername');
-const adminPassword = document.getElementById('adminPassword');
-const errorMessage = document.getElementById('errorMessage');
+// ================= MODALS =================
+const signupModal = document.getElementById("signupModal")
+const forgotModal = document.getElementById("forgotModal")
 
-// Admin credentials
-const ADMIN_USER = 'admin';
-const ADMIN_PASS = 'admin123';
+document.getElementById("openSignup").onclick = () => signupModal.style.display = "flex"
+document.getElementById("openForgot").onclick = () => forgotModal.style.display = "flex"
 
-// Show admin login form when Admin button is clicked
-adminBtn.addEventListener('click', function() {
-    accessOptions.style.display = 'none';
-    adminLoginForm.style.display = 'block';
-    adminUsername.focus();
-});
+window.onclick = (e) => {
+    if (e.target === signupModal) signupModal.style.display = "none"
+    if (e.target === forgotModal) forgotModal.style.display = "none"
+}
 
-// Back to access options
-backBtn.addEventListener('click', function() {
-    adminLoginForm.style.display = 'none';
-    accessOptions.style.display = 'block';
-    clearForm();
-    hideError();
-});
+// ================= LOGIN =================
+document.getElementById("loginForm").addEventListener("submit", async e => {
+    e.preventDefault()
 
-// Handle admin login
-loginBtn.addEventListener('click', function() {
-    const username = adminUsername.value.trim();
-    const password = adminPassword.value.trim();
+    const email = document.getElementById("Email").value.trim()
+    const password = document.getElementById("password").value.trim()
 
-    // Validation
-    if (!username || !password) {
-        showError('Please enter both username and password');
-        return;
-    }
+    // Fixed: Remove trailing slash for Flask
+    const res = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ email, password })
+    })
 
-    // Check credentials
-    if (username === ADMIN_USER && password === ADMIN_PASS) {
-        // Redirect to Aindex.html (admin page)
-        window.location.href = "/admin";
+    const data = await res.json()
+
+    if (data.success) {
+        // Redirect to /guest as defined in your app.py
+        window.location.href = "/guest"
     } else {
-        showError('Invalid admin credentials. Try: admin / admin123');
-        adminPassword.value = '';
-        adminPassword.focus();
+        alert(data.message)
     }
-});
+})
 
-// Enter key support
-adminPassword.addEventListener('keypress', function(e) {
-    if (e.key === 'Enter') {
-        loginBtn.click();
+// ================= SIGNUP =================
+document.getElementById("signupForm").addEventListener("submit", async e => {
+    e.preventDefault()
+
+    const name = document.getElementById("signupName").value.trim()
+    const email = document.getElementById("signupEmail").value.trim()
+    const password = document.getElementById("signupPassword").value
+    const confirm = document.getElementById("confirmPassword").value
+
+    if (!name || !email || password.length < 6 || password !== confirm) {
+        alert("Please check your inputs (Password must be 6+ chars and match)")
+        return
     }
-});
 
-adminUsername.addEventListener('keypress', function(e) {
-    if (e.key === 'Enter') {
-        adminPassword.focus();
+    // Fixed: Remove trailing slash for Flask
+    const res = await fetch("/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ name, email, password })
+    })
+
+    const data = await res.json()
+
+    if (data.success) {
+        window.location.href = "/guest"
+    } else {
+        alert(data.message)
     }
-});
+})
 
-// Helper functions
-function showError(message) {
-    errorMessage.textContent = message;
-    errorMessage.style.display = 'flex';
+// ================= GOOGLE OAUTH =================
+window.onload = () => {
+    google.accounts.id.initialize({
+        client_id: "625484007027-2228me73f6ji96lsamaaojdio0u7aqrc.apps.googleusercontent.com",
+        callback: handleGoogleLogin,
+        ux_mode: 'popup' // Ensuring stable popup behavior
+    })
 
-    // Auto hide after 5 seconds
-    setTimeout(hideError, 5000);
+    google.accounts.id.renderButton(
+        document.getElementById("googleSignIn"),
+        { theme: "outline", size: "large", width: "100%" }
+    )
 }
 
-function hideError() {
-    errorMessage.style.display = 'none';
-}
+async function handleGoogleLogin(res) {
+    // Fixed: Remove trailing slash and ensure JSON format
+    const response = await fetch("/google-login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: res.credential })
+    })
 
-function clearForm() {
-    adminUsername.value = '';
-    adminPassword.value = '';
-    hideError();
+    const data = await response.json()
+
+    if (data.success) {
+        window.location.href = "/guest"
+    } else {
+        alert(data.message)
+    }
 }
